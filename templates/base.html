@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}CRUD Contactos{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="layout">
+        <header class="topbar">
+            <h1>CRUD de Contactos</h1>
+            <nav class="menu">
+                <a href="{{ url_for('inicio') }}">Inicio</a>
+                <a href="{{ url_for('ver_contactos') }}">Ver contactos</a>
+            </nav>
+        </header>
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

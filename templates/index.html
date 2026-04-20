@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}CRUD Contactos{% endblock %}
+
+{% block content %}
+	<section class="panel">
+		{% if msj %}
+			<p class="message">{{ msj }}</p>
+		{% endif %}
+
+		<h2>Agregar contacto</h2>
+		<form action="{{ url_for('add_contactos') }}" method="POST">
+			<div class="grid">
+				<div class="field full">
+					<label for="nombre">Nombre</label>
+					<input type="text" placeholder="Ej: Juan Carlos Bodoque" id="nombre" name="nombre" required>
+				</div>
+				<div class="field">
+					<label for="email">Correo</label>
+					<input type="email" id="email" name="email" required>
+				</div>
+				<div class="field">
+					<label for="telefono">Telefono</label>
+					<input type="tel" id="telefono" name="telefono" required>
+				</div>
+			</div>
+			<button type="submit">Guardar contacto</button>
+		</form>
+	</section>
+
+	<section class="panel">
+		<h2>Lista de contactos</h2>
+
+		{% if contactos %}
+			<ul class="contacts-list">
+				{% for id_contacto, contacto in contactos.items() %}
+					<li>
+						<span>
+							{{ contacto["nombre"] }} | {{ contacto["telefono"] }} | {{ contacto["email"] }}
+						</span>
+						<a class="delete-link" href="{{ url_for('del_contactos', id=id_contacto) }}">Eliminar</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% else %}
+			<p class="empty">No hay contactos agregados todavia.</p>
+		{% endif %}
+	</section>
+{% endblock %}
